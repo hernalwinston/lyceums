@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>People · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="people">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">People</p>
+            <h1 id="people-page-title">Add &amp; manage people</h1>
+            <p id="people-page-lead" class="muted">Register students, teachers and deans. Course and year level appear only for students.</p>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card" id="person-form-card">
+          <div class="card-head">
+            <h2 id="person-form-title">Register a person</h2>
+            <span id="people-scope-badge" class="badge badge-info">Admin only</span>
+          </div>
+
+          <form id="person-form" class="form-grid" novalidate>
+            <label class="field span-2">
+              <span>Full name</span>
+              <input id="person-name" type="text" placeholder="Juan Dela Cruz" autocomplete="name" required />
+            </label>
+
+            <label class="field">
+              <span>Person type</span>
+              <select id="person-type" required></select>
+            </label>
+
+            <label class="field">
+              <span>Department</span>
+              <select id="person-department"></select>
+            </label>
+
+            <label class="field" data-student-only>
+              <span>Course</span>
+              <select id="person-course"></select>
+            </label>
+
+            <label class="field" data-student-only>
+              <span>Year level</span>
+              <select id="person-year"></select>
+            </label>
+
+            <label class="field span-2">
+              <span>Student / Employee no.</span>
+              <input id="person-no" type="text" placeholder="Optional" />
+            </label>
+
+            <label class="field span-2">
+              <span>RFID card UID</span>
+              <div class="input-row has-btn">
+                <input id="person-uid" type="text" placeholder="Tap card or type UID (optional)" autocomplete="off" />
+                <button id="person-tap" class="btn btn-ghost input-btn" type="button">Tap card</button>
+              </div>
+              <span class="hint">The UID is captured from the ESP32 reader. You can also type it manually.</span>
+            </label>
+
+            <div class="form-actions span-2">
+              <button id="person-save" class="btn btn-primary" type="submit">Save person</button>
+              <button id="person-cancel" class="btn btn-ghost" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>People directory</h2>
+            <span id="people-total" class="badge badge-neutral">—</span>
+          </div>
+
+          <div class="toolbar">
+            <input id="people-search" type="search" placeholder="Search name, department, course, UID…" />
+            <select id="people-type-filter"></select>
+          </div>
+
+          <div id="people-table">
+            <p class="muted">Loading people…</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

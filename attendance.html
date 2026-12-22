@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="attendance">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Attendance</p>
+            <h1>Sessions &amp; logs</h1>
+            <p class="muted">
+              Open or close today's classes yourself, or let the teacher's card step the class through
+              <strong>time-in</strong> → <strong>time-out</strong> → <strong>saved</strong>.
+            </p>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card" id="today-classes-card">
+          <div class="card-head">
+            <h2>Today's classes</h2>
+            <span id="today-classes-caption" class="muted small">Tap to control attendance</span>
+          </div>
+          <div id="today-classes" class="today-classes">
+            <p class="muted">Loading today's classes…</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="toolbar toolbar-wrap">
+            <label class="inline-field">
+              <span>Date</span>
+              <input id="attendance-date" type="date" />
+            </label>
+            <label class="inline-field">
+              <span>Subject</span>
+              <select id="attendance-subject"></select>
+            </label>
+            <label class="checkbox-inline">
+              <input id="attendance-auto" type="checkbox" checked />
+              <span>Auto-refresh every 5s</span>
+            </label>
+            <button id="attendance-refresh" class="btn btn-ghost" type="button">Refresh</button>
+          </div>
+
+          <div id="attendance-summary" class="summary-row"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Attendance sessions</h2>
+            <span class="badge badge-neutral">Click a session to view details</span>
+          </div>
+          <div id="sessions-list" class="session-grid">
+            <p class="muted">Loading sessions…</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Attendance logs</h2>
+            <span id="attendance-caption" class="muted small">—</span>
+          </div>
+          <div id="attendance-list">
+            <p class="muted">Loading logs…</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="session-dialog" class="modal session-modal">
+    <div class="modal-body">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow" id="session-dialog-meta">Session</p>
+          <h2 id="session-dialog-title">Subject</h2>
+          <p id="session-dialog-phase" class="muted small"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-close>Close</button>
+      </header>
+
+      <div class="session-dialog-body">
+        <div id="session-dialog-facts" class="fact-grid"></div>
+        <div id="session-dialog-tabs" class="tab-row" role="tablist"></div>
+        <div id="session-dialog-panel"></div>
+      </div>
+
+      <footer class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close>Close</button>
+        <div id="session-dialog-actions" class="session-dialog-actions"></div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

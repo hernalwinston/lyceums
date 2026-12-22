@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overview · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="overview">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1 id="overview-title">Attendance at a glance</h1>
+            <p id="overview-lead" class="muted">People, subjects, schedules and live RFID attendance in one place.</p>
+          </div>
+          <button id="refresh-overview" class="btn btn-ghost" type="button">Refresh</button>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <section id="stats-grid" class="stats-grid" aria-label="System summary">
+          <article class="stat-card"><div><span class="stat-label">Loading</span><strong class="stat-value">—</strong></div></article>
+        </section>
+
+        <div class="grid two">
+          <article class="card">
+            <div class="card-head">
+              <h2>Today’s classes</h2>
+              <a class="link" href="attendance.html">Open attendance</a>
+            </div>
+            <div id="today-schedules" class="list-box">
+              <p class="muted">Loading classes…</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Recent attendance</h2>
+              <a class="link" href="attendance.html">View all</a>
+            </div>
+            <div id="recent-attendance" class="list-box">
+              <p class="muted">Loading records…</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" id="monitor-card" hidden>
+          <div class="card-head">
+            <h2>Faculty monitoring</h2>
+            <span id="monitor-caption" class="muted small">—</span>
+          </div>
+          <div id="monitor-list" class="monitor-list">
+            <p class="muted">Loading teacher activity…</p>
+          </div>
+        </article>
+
+        <section id="quick-actions" class="quick-actions" aria-label="Quick actions"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

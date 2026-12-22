@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedules · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="schedules">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Schedules</p>
+            <h1 id="schedules-page-title">Class schedules</h1>
+            <p id="schedules-page-lead" class="muted">The teacher is read from the subject enrollment. When the teacher taps during this window, attendance opens.</p>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card" id="schedule-form-card">
+          <div class="card-head">
+            <h2>Create a schedule</h2>
+            <span id="schedules-scope-badge" class="badge badge-info">Admin &amp; dean</span>
+          </div>
+
+          <form id="schedule-form" class="form-grid" novalidate>
+            <label class="field span-2">
+              <span>Subject</span>
+              <select id="schedule-subject" required></select>
+            </label>
+
+            <label class="field">
+              <span>Teacher</span>
+              <input id="schedule-teacher" type="text" placeholder="Auto-filled from enrollment" readonly />
+            </label>
+
+            <label class="field">
+              <span>Day</span>
+              <select id="schedule-day" required></select>
+            </label>
+
+            <label class="field">
+              <span>Time in</span>
+              <input id="schedule-time-in" type="time" required />
+            </label>
+
+            <label class="field">
+              <span>Time out</span>
+              <input id="schedule-time-out" type="time" required />
+            </label>
+
+            <label class="field span-2">
+              <span>Room</span>
+              <input id="schedule-room" type="text" placeholder="Lab 2 / Room 301 (optional)" autocomplete="off" />
+            </label>
+
+            <div class="form-actions span-2">
+              <button id="schedule-save" class="btn btn-primary" type="submit">Create schedule</button>
+            </div>
+
+            <p id="schedule-hint" class="hint span-2">Choose a subject to load its enrolled teacher.</p>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Weekly schedule</h2>
+            <div class="card-tools">
+              <select id="schedule-day-filter" class="compact-select"></select>
+              <button id="schedules-refresh" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div id="schedules-list">
+            <p class="muted">Loading schedules…</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

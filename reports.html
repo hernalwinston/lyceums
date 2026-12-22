@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="reports">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Reports</p>
+            <h1 id="reports-title">Attendance reports</h1>
+            <p id="reports-lead" class="muted">
+              Build a school-branded attendance report, preview it, then print it or export it to PDF and Excel.
+            </p>
+            <p id="reports-scope" class="muted small">
+              Reports are limited to the teachers, classes and people you can access.
+            </p>
+          </div>
+          <div class="page-head-actions no-print">
+            <span class="badge badge-neutral">Lyceum of Aparri</span>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card no-print">
+          <div class="card-head">
+            <div>
+              <h2>Build a report</h2>
+              <p>Choose the report type, period and subject, then generate a preview.</p>
+            </div>
+            <span class="badge badge-info">PDF · Excel · Print</span>
+          </div>
+
+          <form id="report-form" class="report-form" novalidate>
+            <label class="field">
+              <span>Report type</span>
+              <select id="report-type">
+                <option value="daily">Daily attendance log</option>
+                <option value="sessions">Session summary</option>
+                <option value="students">Student attendance summary</option>
+                <option value="faculty">Faculty load &amp; attendance</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>From date</span>
+              <input id="report-from" type="date" required />
+            </label>
+
+            <label class="field">
+              <span>To date</span>
+              <input id="report-to" type="date" required />
+            </label>
+
+            <label class="field">
+              <span>Subject</span>
+              <select id="report-subject">
+                <option value="">All subjects</option>
+              </select>
+            </label>
+
+            <div class="report-quick">
+              <span>Quick range</span>
+              <button class="btn btn-ghost btn-sm" type="button" data-range="today">Today</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-range="week">Last 7 days</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-range="month">This month</button>
+            </div>
+
+            <div class="form-actions">
+              <button id="report-generate" class="btn btn-primary" type="submit">Generate report</button>
+              <button id="report-reset" class="btn btn-ghost" type="button">Reset filters</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card report-card" id="report-preview-card">
+          <div class="card-head report-preview-head no-print">
+            <div>
+              <h2>Report preview</h2>
+              <p id="report-caption" class="muted">Generate a report to see the preview here.</p>
+            </div>
+            <div class="report-toolbar">
+              <button id="report-send" class="btn btn-ghost btn-sm" type="button" disabled>Send</button>
+              <button id="report-print" class="btn btn-ghost btn-sm" type="button" disabled>Print</button>
+              <button id="report-pdf" class="btn btn-ghost btn-sm" type="button" disabled>Export PDF</button>
+              <button id="report-excel" class="btn btn-primary btn-sm" type="button" disabled>Export Excel</button>
+            </div>
+          </div>
+
+          <p class="report-hint no-print">
+            Export PDF opens the print dialog — choose <strong>Save as PDF</strong> as the destination.
+            <strong>Send</strong> opens your email app with a text copy of the report; attach the exported
+            Excel or PDF for the full formatted version. Excel downloads a formatted spreadsheet.
+          </p>
+
+          <div id="report-preview" class="report-preview">
+            <div class="report-empty">
+              <strong>No report generated yet</strong>
+              <p>Pick a report type and date range above, then select <em>Generate report</em>.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

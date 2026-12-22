@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class Rosters · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="rosters">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Academics</p>
+            <h1>Class rosters</h1>
+            <p id="roster-scope" class="muted">
+              Rosters are loaded from subject enrollment and limited to the classes you can access.
+            </p>
+          </div>
+          <div class="page-head-actions">
+            <button id="roster-print" class="btn btn-primary" type="button" disabled>Print roster</button>
+            <button id="roster-refresh" class="btn btn-ghost" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card">
+          <div class="toolbar toolbar-wrap">
+            <label class="inline-field roster-subject-field">
+              <span>Class / subject</span>
+              <select id="roster-subject"></select>
+            </label>
+            <label class="inline-field roster-search-field">
+              <span>Find a student</span>
+              <input id="roster-search" type="search" placeholder="Name, school ID, course, RFID UID…" />
+            </label>
+          </div>
+
+          <div class="roster-heading">
+            <div>
+              <h2 id="roster-title">Choose a class</h2>
+              <p id="roster-caption" class="muted">Rosters are loaded from subject enrollment.</p>
+            </div>
+            <span class="badge badge-info">Class list</span>
+          </div>
+
+          <section id="roster-summary" class="stats-grid roster-stats" aria-label="Class summary"></section>
+
+          <div class="roster-block">
+            <h3 class="roster-subtitle">Weekly schedule</h3>
+            <div id="roster-schedules" class="schedule-list"></div>
+          </div>
+
+          <div class="roster-block">
+            <h3 class="roster-subtitle">Students</h3>
+            <div id="roster-table">
+              <p class="muted">Loading class rosters…</p>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accounts · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="accounts">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Staff accounts &amp; access</h1>
+            <p class="muted">
+              Create one sign-in for each administrator, dean and teacher. Every account uses the
+              same email + password form on the sign-in page, and the dashboard changes to match its role.
+            </p>
+          </div>
+          <div class="page-head-actions">
+            <a class="btn btn-ghost btn-sm" href="people.html">People directory</a>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <section id="account-stats" class="stats-grid" aria-label="Account summary">
+          <article class="stat-card"><div><span class="stat-label">Loading</span><strong class="stat-value">—</strong></div></article>
+        </section>
+
+        <article class="card" id="account-form-card">
+          <div class="card-head">
+            <div>
+              <h2 id="account-form-title">Create an account</h2>
+              <p>Choose a role, then link the account to a teacher or dean record. Leave the link blank to create the staff record automatically.</p>
+            </div>
+            <span class="badge badge-info">Admin only</span>
+          </div>
+
+          <form id="account-form" class="form-grid" novalidate>
+            <input id="account-id" type="hidden" />
+
+            <label class="field span-2">
+              <span>Full name</span>
+              <input id="account-name" type="text" placeholder="Juan Dela Cruz" autocomplete="name" required />
+            </label>
+
+            <label class="field">
+              <span>Email address</span>
+              <input id="account-email" type="email" placeholder="name@lyceumofaparri.edu.ph"
+                     autocomplete="email" required />
+            </label>
+
+            <label class="field">
+              <span id="account-password-label">Temporary password</span>
+              <input id="account-password" type="password" placeholder="At least 8 characters"
+                     autocomplete="new-password" minlength="8" required />
+              <span id="account-password-hint" class="hint">Share this password privately. The account can change it later.</span>
+            </label>
+
+            <label class="field">
+              <span>Account role</span>
+              <select id="account-role" required></select>
+            </label>
+
+            <label class="field" id="account-department-field">
+              <span>Department</span>
+              <select id="account-department"></select>
+              <span id="account-department-hint" class="hint">Deans only see teachers and classes in their department. Choose None for school-wide monitoring.</span>
+            </label>
+
+            <label class="field span-2" id="account-person-field">
+              <span>Link to staff record</span>
+              <select id="account-person"></select>
+              <span class="hint" id="account-person-hint">
+                Optional. Linking keeps the account and the teacher/dean record in sync. Blank creates a new record.
+              </span>
+            </label>
+
+            <div class="form-actions span-2">
+              <button id="account-save" class="btn btn-primary" type="submit">Create account</button>
+              <button id="account-cancel" class="btn btn-ghost" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+
+          <p class="hint account-note">
+            Accounts are created with Supabase Auth, so the school never shares one admin password.
+            Disabled accounts are signed out the next time they load a page.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Account directory</h2>
+              <p>Monitor who can access the system and what role they hold.</p>
+            </div>
+            <span id="accounts-total" class="badge badge-neutral">—</span>
+          </div>
+
+          <div class="toolbar toolbar-wrap">
+            <input id="accounts-search" type="search" placeholder="Search name, email or department…" />
+            <label class="inline-field">
+              <span>Role</span>
+              <select id="accounts-role-filter"></select>
+            </label>
+            <label class="inline-field">
+              <span>Status</span>
+              <select id="accounts-status-filter">
+                <option value="">All accounts</option>
+                <option value="active">Active only</option>
+                <option value="inactive">Inactive only</option>
+                <option value="unlinked">Not linked to staff</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="accounts-table">
+            <p class="muted">Loading accounts…</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

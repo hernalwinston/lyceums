@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subjects &amp; Enrollment · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="app-body" data-page="subjects">
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Subjects</p>
+            <h1 id="subjects-page-title">Subjects &amp; enrollment</h1>
+            <p id="subjects-page-lead" class="muted">Create a subject, choose one teacher, then enroll the students who will attend it.</p>
+          </div>
+        </div>
+
+        <p id="page-message" class="message" role="status" aria-live="polite"></p>
+
+        <article class="card" id="subject-form-card">
+          <div class="card-head">
+            <h2>Add a subject</h2>
+            <span id="subjects-scope-badge" class="badge badge-info">Admin only</span>
+          </div>
+
+          <form id="subject-form" class="form-grid" novalidate>
+            <label class="field">
+              <span>Subject code</span>
+              <input id="subject-code" type="text" placeholder="IT101" autocomplete="off" required />
+            </label>
+
+            <label class="field">
+              <span>Subject title</span>
+              <input id="subject-name" type="text" placeholder="Introduction to Computing" autocomplete="off" required />
+            </label>
+
+            <label class="field">
+              <span>Department</span>
+              <select id="subject-department"></select>
+            </label>
+
+            <div class="form-actions">
+              <button id="subject-save" class="btn btn-primary" type="submit">Save subject</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Subject list</h2>
+            <span class="badge badge-neutral">Enroll teacher + students</span>
+          </div>
+
+          <div class="toolbar">
+            <input id="subjects-search" type="search" placeholder="Search code, title, department, teacher…" />
+          </div>
+
+          <div id="subjects-table">
+            <p class="muted">Loading subjects…</p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="enroll-dialog" class="modal">
+    <form id="enroll-form" class="modal-body" novalidate>
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Enrollment</p>
+          <h2 id="enroll-title">Subject</h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-close>Close</button>
+      </header>
+
+      <div class="form">
+        <label class="field">
+          <span>Subject</span>
+          <select id="enroll-subject" required></select>
+        </label>
+
+        <label class="field">
+          <span>Teacher / Dean</span>
+          <div class="combo">
+            <input id="teacher-search" type="text" placeholder="Search teacher or dean…" autocomplete="off" />
+            <input id="enroll-teacher" type="hidden" />
+            <div id="teacher-options" class="combo-list" hidden></div>
+          </div>
+          <span class="hint">Only one teacher per subject. Schedules auto-fill from this choice.</span>
+        </label>
+
+        <div class="field">
+          <span>Students</span>
+          <input id="student-search" type="search" placeholder="Search students by name, course or department…" />
+          <div class="checklist-tools">
+            <button id="enroll-all" class="btn btn-ghost btn-sm" type="button">Select all shown</button>
+            <button id="enroll-clear" class="btn btn-ghost btn-sm" type="button">Clear</button>
+            <span id="student-count" class="muted small">0 students selected</span>
+          </div>
+          <div id="student-checklist" class="checklist"></div>
+        </div>
+
+        <p id="enroll-message" class="message" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button id="enroll-save" class="btn btn-primary" type="submit">Save enrollment</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

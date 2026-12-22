@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Lyceum of Aparri RFID</title>
+  <link rel="icon" type="image/png" href="assets/images/LA.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <aside class="auth-aside">
+      <div class="auth-brand">
+        <span class="auth-logo">
+          <img src="assets/images/LA.png" alt="Lyceum of Aparri seal" />
+        </span>
+        <div>
+          <strong>Lyceum of Aparri</strong>
+          <small>RFID Attendance System</small>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <p class="eyebrow">Smart RFID attendance</p>
+        <h1>One sign-in,<br /><em>every role.</em></h1>
+        <p>
+          Administrators, deans and teachers use the same secure sign-in. The
+          dashboard adapts to your role — monitoring, schedules, class rosters
+          and attendance reports are always in the right place.
+        </p>
+      </div>
+
+        <ul class="auth-points">
+        <li>Admin: accounts, people, subjects and school-wide monitoring</li>
+        <li>Dean: teacher monitoring, schedules and department reports</li>
+        <li>Teacher: own classes, rosters and class attendance reports</li>
+      </ul>
+
+      <p class="auth-aside-foot">Authorized personnel only · Lyceum Aparri, Cagayan</p>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <header class="auth-head">
+          <div class="auth-mobile-brand">
+            <img src="assets/images/LA.png" alt="Lyceum of Aparri seal" />
+            <div>
+              <strong>Lyceum of Aparri</strong>
+              <small>RFID Attendance System</small>
+            </div>
+          </div>
+          <p class="eyebrow">Welcome back</p>
+          <h2>Sign in to your account</h2>
+          <p class="muted">Use your school email and password. Admin, dean and teacher accounts all sign in here.</p>
+        </header>
+
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+
+        <form id="login-form" class="form auth-form" novalidate>
+          <label class="field">
+            <span>Email address</span>
+            <div class="input-row">
+              <input type="email" id="login-email" placeholder="you@example.com"
+                     autocomplete="email" required />
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="input-row">
+              <input type="password" id="login-password" placeholder="Enter your password"
+                     autocomplete="current-password" required />
+              <button type="button" class="eye" data-toggle-password="login-password"
+                      aria-label="Show password" aria-pressed="false" title="Show password">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3 3 18 18" />
+                  <path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a17.4 17.4 0 0 1-3.1 3.8" />
+                  <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 6 10 6a10.9 10.9 0 0 0 4.3-.9" />
+                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <p class="auth-roles" aria-label="Supported account roles">
+            <span>Administrator</span>
+            <span>Dean</span>
+            <span>Teacher</span>
+          </p>
+
+          <button type="submit" id="login-btn" class="btn btn-primary btn-block btn-lg">Sign in</button>
+        </form>
+
+        <p class="auth-help muted">Need an account? Contact the school administrator.</p>
+
+        <footer class="auth-foot">
+          <span class="status-pill"><span class="status-dot"></span>Hardware endpoint online</span>
+          <span>© 2026 Lyceum of Aparri</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
